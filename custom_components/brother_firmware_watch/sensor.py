@@ -1,46 +1,55 @@
+"""Expose the latest actual firmware and query status."""
+
 from homeassistant.components.sensor import SensorEntity
-from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.const import EntityCategory
 
-from .const import DOMAIN, CONF_MODEL, CONF_URL
+from .const import DOMAIN, UPDATE_API
+from .entity import BrotherFirmwareEntity
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback):
+async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([
-        BrotherFirmwareDownloadSensor(coordinator, entry, "download_stamp", "Firmware-Download"),
-        BrotherFirmwareDownloadSensor(coordinator, entry, "release_date", "Firmware-Veröffentlichungsdatum"),
+        LatestFirmwareSensor(coordinator, entry),
+        FirmwareStatusSensor(coordinator, entry),
     ])
 
 
-class BrotherFirmwareDownloadSensor(CoordinatorEntity, SensorEntity):
-    _attr_has_entity_name = True
+class LatestFirmwareSensor(BrotherFirmwareEntity, SensorEntity):
+    _attr_name = "Neueste Firmware"
+    _attr_icon = "mdi:printer"
 
-    def __init__(self, coordinator, entry, key, name):
-        super().__init__(coordinator)
-        self.key = key
-        self._attr_name = name
-        self._attr_unique_id = f"{entry.entry_id}_{key}"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.entry_id)},
-            "manufacturer": "Brother",
-            "model": entry.options.get(CONF_MODEL, entry.data[CONF_MODEL]),
-            "name": f"Brother {entry.options.get(CONF_MODEL, entry.data[CONF_MODEL])}",
-            "configuration_url": entry.options.get(CONF_URL, entry.data[CONF_URL]),
-        }
+    def __init__(self, coordinator, entry):
+        # Preserve the ID from v0.2.0 for the latest-version sensor.
+        super().__init__(coordinator, entry, "download_stamp")
 
     @property
     def native_value(self):
-        return self.coordinator.data.get(self.key)
+        return self.coordinator.data.get("latest_version")
+
+
+class FirmwareStatusSensor(BrotherFirmwareEntity, SensorEntity):
+    _attr_name = "Firmware-Prüfstatus"
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_icon = "mdi:information-outline"
+
+    def __init__(self, coordinator, entry):
+        super().__init__(coordinator, entry, "status")
+
+    @property
+    def native_value(self):
+        labels = {
+            "update_available": "Update verfügbar",
+            "up_to_date": "Aktuell",
+            "installed_unknown": "Installierte Version unbekannt",
+            "error": "Abfrage fehlgeschlagen",
+        }
+        return labels.get(self.coordinator.data.get("status"), "Unbekannt")
 
     @property
     def extra_state_attributes(self):
         return {
-            "Versionskennung": self.coordinator.data.get("marker"),
-            "Originaleintrag": self.coordinator.data.get("row"),
-            "Zuletzt geprüft": self.coordinator.data.get("checked_at"),
-            "Quelle": self.coordinator.data.get("url"),
-            "Hinweis": "Dies ist der Veröffentlichungsstand des Firmware-Update-Downloads, nicht zwingend die Buildnummer der Drucker-Firmware.",
+            **self.coordinator.data,
+            "region_code": self.coordinator.spec,
+            "source": UPDATE_API,
         }

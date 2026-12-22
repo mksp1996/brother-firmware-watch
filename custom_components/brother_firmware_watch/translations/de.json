@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brother Firmware Watch",
+        "description": "0A03 ist der Standard-Regionscode für Deutschland. Das Firmware-Feld leer lassen, um die installierte Hauptfirmware aus der vorhandenen Brother-Integration zu übernehmen, falls verfügbar.",
+        "data": {
+          "model": "Druckermodell",
+          "spec": "Brother-Regionscode (SPEC)",
+          "installed_version": "Installierte Firmware (optionale manuelle Angabe)"
+        }
+      }
+    },
+    "error": {
+      "invalid_model": "Bitte ein gültiges Druckermodell eingeben.",
+      "invalid_spec": "Bitte einen vierstelligen hexadezimalen Regionscode eingeben.",
+      "invalid_version": "Bitte die vollständige Brother-Hauptfirmware-Buildnummer eingeben oder das Feld leer lassen.",
+      "model_change": "Für ein anderes Druckermodell einen neuen Integrationseintrag hinzufügen."
+    },
+    "abort": {
+      "already_configured": "Dieses Modell ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Firmware-Einstellungen",
+        "description": "Den richtigen Regionscode für den Drucker verwenden. Das Firmware-Feld für die automatische Erkennung aus der vorhandenen Brother-Integration leer lassen.",
+        "data": {
+          "model": "Druckermodell",
+          "spec": "Brother-Regionscode (SPEC)",
+          "installed_version": "Installierte Firmware (optionale manuelle Angabe)"
+        }
+      }
+    },
+    "error": {
+      "invalid_model": "Bitte ein gültiges Druckermodell eingeben.",
+      "invalid_spec": "Bitte einen vierstelligen hexadezimalen Regionscode eingeben.",
+      "invalid_version": "Bitte die vollständige Brother-Hauptfirmware-Buildnummer eingeben oder das Feld leer lassen.",
+      "model_change": "Für ein anderes Druckermodell einen neuen Integrationseintrag hinzufügen."
+    }
+  }
+}

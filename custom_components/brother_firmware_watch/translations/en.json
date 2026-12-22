@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brother Firmware Watch",
+        "description": "The default region code 0A03 is for Germany. Leave the firmware field blank to read the installed MAIN build from the existing Brother integration, if available.",
+        "data": {
+          "model": "Printer model",
+          "spec": "Brother region code (SPEC)",
+          "installed_version": "Installed firmware (optional manual override)"
+        }
+      }
+    },
+    "error": {
+      "invalid_model": "Enter a valid model name.",
+      "invalid_spec": "Enter a four-digit hexadecimal region code.",
+      "invalid_version": "Enter the complete Brother main firmware build or leave empty.",
+      "model_change": "Add a new integration entry to change the printer model."
+    },
+    "abort": {
+      "already_configured": "This model is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Firmware settings",
+        "description": "Use the correct region code for your printer. Leave the firmware field empty for automatic detection from the existing Brother integration.",
+        "data": {
+          "model": "Printer model",
+          "spec": "Brother region code (SPEC)",
+          "installed_version": "Installed firmware (optional manual override)"
+        }
+      }
+    },
+    "error": {
+      "invalid_model": "Enter a valid model name.",
+      "invalid_spec": "Enter a four-digit hexadecimal region code.",
+      "invalid_version": "Enter the complete Brother main firmware build or leave empty.",
+      "model_change": "Add a new integration entry to change the printer model."
+    }
+  }
+}
