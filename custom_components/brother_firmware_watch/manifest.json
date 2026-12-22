@@ -1,0 +1,12 @@
+{
+  "domain": "brother_firmware_watch",
+  "name": "Brother Firmware Watch",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://support.brother.com/g/b/producttop.aspx?c=de&lang=de&prod=mfcl2710dw_us_eu_as",
+  "iot_class": "cloud_polling",
+  "requirements": [
+    "beautifulsoup4>=4.12.0"
+  ],
+  "version": "0.2.0"
+}
