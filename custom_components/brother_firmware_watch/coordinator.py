@@ -42,8 +42,8 @@ class BrotherFirmwareCoordinator(DataUpdateCoordinator):
         # Only trust the existing native Brother integration. Its device registry
         # entry includes sw_version, model_id/name and Brother identifiers.
         candidates = []
-        for device in dr.async_get(self.hass).devices.values():
-            if not any(domain == "brother" for domain, _ in device.identifiers):
+        for device in dr.async_get(self.hass).devices:
+            if not any(identifier and identifier[0] == "brother" for identifier in device.identifiers):
                 continue
             names = (device.model, getattr(device, "model_id", None), device.name)
             if not any(normalize_model(name) == self.model for name in names if name):
